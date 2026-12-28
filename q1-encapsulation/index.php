@@ -1,11 +1,10 @@
 <?php
 declare(strict_types=1);
 
-/*
- * Name: [Your Full Name]
- * Student ID: [Your Student ID]
- * Question: 1 - Encapsulation Testing
- */
+    // Name: Asare Kevin Sintim
+    // Student ID: 22479606
+    // Question: 1 - Encapsulation
+
 
 require_once 'StudentRecord.php';
 

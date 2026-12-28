@@ -1,7 +1,7 @@
 <?php
 
-     // Name: [Your Full Name]
-     // Student ID: [Your Student ID]
+     // Name: Asare Kevin Sintim
+     // Student ID: 22479606
      // Question: 1 - Encapsulation
 
 declare(strict_types=1);
