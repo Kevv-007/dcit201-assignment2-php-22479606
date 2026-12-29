@@ -1,11 +1,9 @@
 <?php
 declare(strict_types=1);
 
-/*
- * Name: Kevin Asare
- * Student ID: 22479606
- * Question: 2 - Testing the final keyword
- */
+     //Name: Kevin Asare
+     //Student ID: 22479606
+     //Question: 2 - Testing the final keyword
 
 require_once 'Product.php';
 
