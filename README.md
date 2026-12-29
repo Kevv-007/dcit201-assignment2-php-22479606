@@ -8,51 +8,9 @@
 
 ---
 
-## Project Overview
-
-This project demonstrates the four fundamental principles of Object-Oriented Programming (OOP) using PHP. Each principle is implemented through a practical programming scenario, with individual classes and test programs developed to demonstrate the required concepts.
-
-The four principles covered are:
-1. Encapsulation
-2. Inheritance
-3. Polymorphism
-4. Abstraction
-
-## Project Structure
-
-```text
-dcit201-assignment2-php-22479606/
-│
-├── q1-encapsulation/
-│   ├── StudentRecord.php
-│   └── index.php
-│
-├── q2-inheritance/
-│   └── (Files to be added)
-│
-├── q3-polymorphism/
-│   └── (Files to be added)
-│
-├── q4-abstraction/
-│   ├── output/
-│   └── (Files to be added)
-│
-└── README.md
-```
-
----
-
 # Question 1: Encapsulation – Student Academic Record
 
-## 1.1 Description
-
-This question demonstrates encapsulation through the implementation of a `StudentRecord` class that manages student academic information. It protects student data using access modifiers and validates information before allowing it to be stored.
-
-## 1.2 Implementation
-
-(To be completed.)
-
-## 1.3 How to Run
+## How to Run
 
 Navigate to the Question 1 directory and execute:
 
@@ -61,13 +19,52 @@ cd q1-encapsulation
 php index.php
 ```
 
-## 1.4 Program Output
+## Program Output
 
-(Paste the actual terminal output here.)
+===== STUDENT ACADEMIC RECORD =====
 
-## 1.5 In Your README
+Student ID: 22479606
+Student Name: Kevin Asare
 
-### Question 1: Encapsulation – Student Academic Record
+----- ADDING VALID SCORES -----
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+
+----- TESTING INVALID SCORES -----
+Score above 100: bool(false)
+Duplicate course: bool(false)
+Badly formatted course code: bool(false)
+
+----- COURSE INFORMATION -----
+DCIT 201 Score: 85
+DCIT 201 Grade: A
+DCIT 203 Score: 76
+DCIT 203 Grade: B+
+MATH 223 Grade: C+
+DCIT 205 Grade: D
+Unregistered Course Grade: N/A
+
+----- ACADEMIC SUMMARY -----
+Total Courses: 4
+Average Score: 70.25
+
+----- TESTING EMPTY NAME -----
+Error caught: Student name cannot be empty.
+
+----- TESTING PRIVATE PROPERTY -----
+Error caught: Cannot access private scores property.
+
+----- TESTING READONLY PROPERTY -----
+Error caught: Cannot modify readonly student ID.
+
+----- TESTING INVALID STUDENT ID -----
+Error caught: Student ID must contain exactly 8 digits.
+
+===== END OF TESTING =====
+
+## In Your README
 
 **Difference between private and readonly**
 
@@ -85,22 +82,14 @@ The `scores` property is declared as `private` because scores should not be adde
 
 # Question 2: Inheritance – Campus Shop Products
 
-## 2.1 Description
-
-(To be completed.)
-
-## 2.2 Implementation
-
-(To be completed.)
-
-## 2.3 How to Run
+## How to Run
 
 ```bash
 cd q2-inheritance
 php index.php
 ```
 
-## 2.4 Program Output
+## Program Output
 ===== CAMPUS SHOP PRODUCT SYSTEM =====
 
 ----- FOOD ITEMS -----
@@ -136,7 +125,7 @@ Parent class of ElectronicItem: Product
 
 ===== END OF TESTING =====
 
-## 2.5 In Your README
+## In Your README
 
 ### a. Why is `name` protected but `sku` private?
 
@@ -162,26 +151,40 @@ The `final` keyword prevents subclasses from redefining or overriding that metho
 
 # Question 3: Polymorphism – Checkout Payment Methods
 
-## 3.1 Description
-
-(To be completed.)
-
-## 3.2 Implementation
-
-(To be completed.)
-
-## 3.3 How to Run
+## How to Run
 
 ```bash
 cd q3-polymorphism
 php index.php
 ```
 
-## 3.4 Program Output
+## Program Output
+===== CAMPUS SHOP CHECKOUT SYSTEM =====
 
-(Paste the actual terminal output here.)
+----- MOBILE MONEY PAYMENT -----
+Mobile Money payment of GHS 250.00 processed through MTN Mobile Money using 0241234567.
 
-## 3.5 In Your README
+----- CARD PAYMENT -----
+Card payment of GHS 500.00 processed for Kevin Asare using card ending in 4567.
+
+----- CASH PAYMENT -----
+Cash payment of GHS 250.00 received. Change: GHS 50.00.
+
+----- INSUFFICIENT CASH PAYMENT -----
+Cash payment failed. Insufficient cash received. Amount due: GHS 150.00.
+
+----- BANK TRANSFER PAYMENT -----
+Bank transfer of GHS 750.00 initiated through Ghana Commercial Bank. Reference: GCB-20261228-001.
+
+----- POLYMORPHISM DEMONSTRATION -----
+Mobile Money payment of GHS 400.00 processed through Telecel Cash using 0551234567.
+Card payment of GHS 400.00 processed for John Mensah using card ending in 7890.
+Cash payment of GHS 400.00 received. Change: GHS 200.00.
+Bank transfer of GHS 400.00 initiated through Ecobank. Reference: ECO-001.
+
+===== END OF TESTING =====
+
+## In Your README
 
 **How does checkout() produce different results for different payment objects without changing its code?**
 
@@ -199,44 +202,69 @@ php index.php
 
 # Question 4: Abstraction – Report Exporters
 
-## 4.1 Description
-
-(To be completed.)
-
-## 4.2 Implementation
-
-(To be completed.)
-
-## 4.3 How to Run
+##  How to Run
 
 ```bash
 cd q4-abstraction
 php index.php
 ```
 
-## 4.4 Program Output
+## Program Output
+===== REPORT EXPORT SYSTEM =====
 
-(Paste the actual terminal output here.)
+----- CSV EXPORT -----
+name,price,quantity
+Laptop,5000,5
+Mouse,150,20
+Keyboard,300,10
 
-## 4.5 Generated Output Files
+Warning: file_put_contents(output/products.csv): Failed to open stream: No such file or directory in C:\Users\Supreme Kevin\PhpstormProjects\dcit201-assignment2-php-22479606\q4-abstraction\ReportExporter.php on line 25
+
+----- MARKDOWN EXPORT -----
+# Product Report
+
+| name | price | quantity |
+| --- | --- | --- |
+| Laptop | 5000 | 5 |
+| Mouse | 150 | 20 |
+| Keyboard | 300 | 10 |
+
+**Exported on:** 2026-12-29 02:17:07
+
+Warning: file_put_contents(output/products.md): Failed to open stream: No such file or directory in C:\Users\Supreme Kevin\PhpstormProjects\dcit201-assignment2-php-22479606\q4-abstraction\ReportExporter.php on line 25
+
+----- FINAL METHOD -----
+Report Title: Product Report
+
+----- TIMESTAMPS -----
+CSV Exporter: 2026-12-29 02:17:07
+Markdown Exporter: 2026-12-29 02:17:07
+
+----- ABSTRACTION -----
+ReportExporter is an abstract class and cannot be instantiated directly.
+
+Process finished with exit code 0
+
+
+## Generated Output Files
 
 The program generates two report files:
 
 - CSV report: `output/report.csv`
 - Markdown report: `output/report.md`
 
-## 4.6 In Your README
+## In Your README
 
 **Why is export() final while formatHeader() and formatRow() are abstract?**
-
-(To be completed.)
+The export() method is declared as final to ensure that all subclasses follow the same export process without changing its implementation. Meanwhile, formatHeader() and formatRow() are abstract because different exporters need to format their headers and data rows differently. This provides consistency while allowing flexibility in how each report is generated.
 
 **Comparison of the interface, abstract class and trait**
-
-(To be completed.)
+Interface (Exportable): Defines a contract that implementing classes must follow by providing the required method
+Abstract Class (ReportExporter): Provides shared properties and methods while requiring subclasses to implement specific abstract methods. It also cannot be instantiated directly.
+Trait (Timestampable): Allows reusable methods to be shared across multiple classes without duplicating code or requiring inheritance.
 
 ---
 
 # AI Tool Declaration
-
-(To be completed with a statement explaining whether any AI tools were used and how they assisted during the development of this assignment.)
+I used ChatGPT as an AI tool during this assignment.
+It was used to explain some object-oriented concepts, provide guidance on Java syntax, help identify and troubleshoot logical and compile-time errors and overall understanding of the assignment given.
